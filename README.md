@@ -129,3 +129,20 @@ The DMS bar layout -- which widgets appear left/centre/right -- lives in
 `~/.config/DankMaterialShell/settings.json`, which the DMS shell rewrites as
 you use it. It's deliberately left out of git; changing it by hand needs a
 `dms restart` afterwards, because DMS only re-reads that file on startup.
+
+## Boot and login
+
+`boot.loader.systemd-boot.configurationLimit = 1` keeps only the newest NixOS
+generation in the boot menu. Windows and firmware entries are auto-detected by
+systemd-boot rather than being NixOS generations, so they are unaffected.
+
+The trade-off: picking an older generation at boot is no longer possible,
+because those entries are gone. Older generations still exist on disk until
+GC, so `sudo nixos-rebuild switch --rollback` from a running system still
+works -- but the boot menu can no longer rescue a system that won't start.
+Raise the limit if you want that safety net back.
+
+`modules/login.nix` runs greetd on VT1 and logs straight into niri with no
+password. If the session exits or fails to start, greetd falls back to tuigreet
+rather than retrying the autologin, so a broken session can't lock you out;
+Ctrl+Alt+F2 also still gives a plain getty.

@@ -11,6 +11,7 @@
     ../../modules/desktop.nix
     ../../modules/apps.nix
     ../../modules/jellyfin.nix
+    ../../modules/login.nix
     ../../modules/overlays.nix
   ];
 
@@ -19,6 +20,10 @@
   # Bootloader. systemd-boot, EFI.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+
+  # Show only the newest NixOS generation in the boot menu. Auto-detected
+  # entries (Windows, firmware setup) are not generations and still appear.
+  boot.loader.systemd-boot.configurationLimit = 1;
 
   # Your user account. The password is set imperatively with `passwd`, not here.
   users.users.mtroque = {
