@@ -35,9 +35,9 @@
 
   programs.git = {
     enable = true;
-    userName = "mtroque";
-    userEmail = "181335750+mtroque@users.noreply.github.com";
-    extraConfig = {
+    settings = {
+      user.name = "mtroque";
+      user.email = "181335750+mtroque@users.noreply.github.com";
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
