@@ -21,4 +21,12 @@
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
   ];
+
+  # Without an icon theme the only one present is `hicolor`, which is just the
+  # bare fallback directory. GTK then fails to resolve named symbolic icons
+  # and draws placeholders instead -- that's why Ghostty's new-tab button had
+  # no plus sign. Adwaita is GTK's own default theme and supplies them.
+  environment.systemPackages = with pkgs; [
+    adwaita-icon-theme
+  ];
 }
