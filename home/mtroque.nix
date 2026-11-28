@@ -68,10 +68,9 @@
       window-padding-y = 12;
       window-padding-balance = true;
 
-      # niri tiles windows and has its own tabbed-column display (Mod+W), so a
-      # GTK titlebar is wasted rows. Note this also hides Ghostty's own tab
-      # bar, which lives in that titlebar.
-      window-decoration = false;
+      # Keep the GTK titlebar. Ghostty puts its tab bar and new-tab button
+      # there, so turning decorations off takes those with it.
+      window-decoration = "auto";
 
       cursor-style = "block";
       cursor-style-blink = true;
