@@ -18,6 +18,9 @@
   # anything you interact with directly.
   home.packages = with pkgs; [
     claude-code
+    codex
+    antigravity
+    orca-ide
     gh
   ];
 
@@ -62,6 +65,7 @@
   # ~/.config/niri/dms/. niri resolves relative includes next to the symlink
   # rather than next to the store path, so this works.
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
+  xdg.configFile."niri/local.kdl".source = ./niri/local.kdl;
 
   programs.git = {
     enable = true;

@@ -651,3 +651,8 @@ include "dms/outputs.kdl"
 include "dms/windowrules.kdl"
 include "dms/wpblur.kdl"
 include "dms/alttab.kdl"
+
+// Local overrides, last so they win over everything above -- including the
+// DMS fragments. A separate file because niri rejects two `layout` nodes in
+// one file, but accepts them across an include.
+include "local.kdl"

@@ -44,7 +44,7 @@
     LC_NUMERIC = "fil_PH";
     LC_PAPER = "fil_PH";
     LC_TELEPHONE = "fil_PH";
-    LC_TIME = "fil_PH";
+    LC_TIME = "en_PH.UTF-8";
   };
 
   # Tools you want available even when logged in as root or in a rescue shell.

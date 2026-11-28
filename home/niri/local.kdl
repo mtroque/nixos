@@ -1,0 +1,18 @@
+// Tracked in git at home/niri/local.kdl.
+//
+// Included last by config.kdl, so anything here overrides both niri's
+// defaults and the DMS-generated fragments in dms/. Put settings you want
+// owned by this repo rather than by the DMS settings GUI here.
+
+layout {
+    // Spacing between tiled windows, and between windows and the screen
+    // edge, in logical pixels. DMS's dms/layout.kdl sets this to 4.
+    gaps 16
+}
+
+binds {
+    // DMS's spotlight search. A second `binds` node is fine here: niri merges
+    // bind definitions across includes, so this adds to the set in config.kdl
+    // rather than replacing it.
+    Mod+Space hotkey-overlay-title="Spotlight Search" { spawn "dms" "ipc" "spotlight" "toggle"; }
+}

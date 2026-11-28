@@ -10,6 +10,8 @@
     ../../modules/core.nix
     ../../modules/desktop.nix
     ../../modules/apps.nix
+    ../../modules/jellyfin.nix
+    ../../modules/overlays.nix
   ];
 
   networking.hostName = "nixos";

@@ -10,6 +10,7 @@ NixOS configuration for my machines, as a flake.
 | `flake.lock` | Exact pinned revisions of those inputs |
 | `hosts/<name>/` | Per-machine config: bootloader, hostname, hardware scan |
 | `modules/` | Reusable system config shared by every host |
+| `pkgs/` | Packages not in nixpkgs, exposed via the overlay in `modules/overlays.nix` |
 | `home/<user>.nix` | Home-manager config: user packages and dotfiles |
 
 ## Rebuilding
@@ -101,3 +102,30 @@ Validate a niri config change before rebuilding (run it from
 ```sh
 niri validate -c ~/nixos/home/niri/config.kdl
 ```
+
+## Services on this machine
+
+Jellyfin runs as a system service (`modules/jellyfin.nix`), reachable at
+<http://localhost:8096> and on the LAN via `openFirewall = true`. Its libraries
+and admin account are configured through the web UI and stored in
+`/var/lib/jellyfin`, so that state is not in this repo.
+
+## Out-of-tree packages
+
+`pkgs/orca-ide.nix` repackages the official x86_64 `.rpm` for
+[stablyai/orca](https://github.com/stablyai/orca), which isn't in nixpkgs and
+ships no AppImage or `.deb`. To update it:
+
+```sh
+nix store prefetch-file --hash-type sha256 \
+  https://github.com/stablyai/orca/releases/download/vX.Y.Z/orca-ide-X.Y.Z.x86_64.rpm
+```
+
+then bump `version` and `hash` in that file.
+
+## Not tracked here (and why)
+
+The DMS bar layout -- which widgets appear left/centre/right -- lives in
+`~/.config/DankMaterialShell/settings.json`, which the DMS shell rewrites as
+you use it. It's deliberately left out of git; changing it by hand needs a
+`dms restart` afterwards, because DMS only re-reads that file on startup.
