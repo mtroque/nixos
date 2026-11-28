@@ -11,8 +11,12 @@ layout {
 }
 
 binds {
-    // DMS's spotlight search. A second `binds` node is fine here: niri merges
-    // bind definitions across includes, so this adds to the set in config.kdl
-    // rather than replacing it.
+    // A second `binds` node is fine here: niri merges bind definitions across
+    // includes, so these add to the set in config.kdl rather than replacing it.
+
+    Mod+B hotkey-overlay-title="Open Firefox" { spawn "firefox"; }
+
+    // DMS's spotlight search, which also replaces the app-launcher bind that
+    // niri suggests (Mod+D spawning fuzzel, which isn't installed).
     Mod+Space hotkey-overlay-title="Spotlight Search" { spawn "dms" "ipc" "spotlight" "toggle"; }
 }
