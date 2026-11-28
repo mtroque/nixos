@@ -20,6 +20,12 @@
     noto-fonts
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
+
+    # GTK's built-in default UI font is Cantarell. With it absent, fontconfig
+    # substituted DejaVu Sans -- a much wider face -- which is why window
+    # titlebars and Firefox's tab strip looked stretched. Adwaita Sans is what
+    # current GTK/libadwaita is actually designed around.
+    adwaita-fonts
   ];
 
   # Without an icon theme the only one present is `hicolor`, which is just the

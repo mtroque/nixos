@@ -48,6 +48,15 @@
   # directories; these are separate files, so they don't fight.
   gtk = {
     enable = true;
+
+    # Installing a UI font isn't enough either: GTK keeps asking for its
+    # built-in default (Cantarell) unless `gtk-font-name` names something
+    # else. This is the font window titlebars and Firefox's tab strip use.
+    font = {
+      name = "Adwaita Sans";
+      size = 11;
+    };
+
     iconTheme = {
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
