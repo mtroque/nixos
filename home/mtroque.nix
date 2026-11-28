@@ -60,7 +60,7 @@
       # Deliberately no background-blur: Ghostty implements it with the KDE
       # blur protocol, which niri does not provide, so setting it would be a
       # silent no-op.
-      background-opacity = 0.88;
+      background-opacity = 0.80;
 
       # Roomier than the 2px default. `balance` spreads the leftover pixels
       # from partial cells evenly instead of piling them on one edge.
