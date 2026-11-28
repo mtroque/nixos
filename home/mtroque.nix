@@ -48,13 +48,38 @@
       font-size = 11;
 
       # Colours come from ~/.config/ghostty/themes/dankcolors, which DMS
-      # regenerates via matugen on every theme change. That file is therefore
-      # left mutable and untracked -- recreate it with `dms matugen generate`.
+      # regenerates via matugen from the current wallpaper. That file is
+      # therefore left mutable and untracked -- `dms matugen generate` rebuilds
+      # it, and changing the wallpaper rewrites it on its own.
       theme = "dankcolors";
 
+      # See through to the wallpaper. The theme's background colour still
+      # applies, just with alpha, so DMS's generated palette keeps driving the
+      # look.
+      #
+      # Deliberately no background-blur: Ghostty implements it with the KDE
+      # blur protocol, which niri does not provide, so setting it would be a
+      # silent no-op.
+      background-opacity = 0.88;
+
+      # Roomier than the 2px default. `balance` spreads the leftover pixels
+      # from partial cells evenly instead of piling them on one edge.
+      window-padding-x = 12;
+      window-padding-y = 12;
+      window-padding-balance = true;
+
+      # niri tiles windows and has its own tabbed-column display (Mod+W), so a
+      # GTK titlebar is wasted rows. Note this also hides Ghostty's own tab
+      # bar, which lives in that titlebar.
+      window-decoration = false;
+
+      cursor-style = "block";
+      cursor-style-blink = true;
+      mouse-hide-while-typing = true;
+
+      copy-on-select = "clipboard";
+
       scrollback-limit = 10000000;
-      window-padding-x = 8;
-      window-padding-y = 8;
       confirm-close-surface = false;
     };
   };
