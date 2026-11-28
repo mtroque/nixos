@@ -20,6 +20,17 @@
     orca-ide
     gh
     jq
+
+    # Optional yazi helpers: without these it still runs, but loses previews
+    # and the fuzzy jump/search integrations.
+    fd
+    ripgrep
+    fzf
+    zoxide
+    file
+    poppler-utils
+    p7zip
+    imagemagick
   ];
 
   home.sessionVariables = {
@@ -64,6 +75,14 @@
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
     };
+  };
+
+  # Terminal file manager, opened with Mod+E (see niri/local.kdl). Image
+  # previews work because Ghostty implements the Kitty graphics protocol.
+  programs.yazi = {
+    enable = true;
+    # Adds a `y` wrapper that leaves the shell in the directory you quit from.
+    enableBashIntegration = true;
   };
 
   programs.ghostty = {
