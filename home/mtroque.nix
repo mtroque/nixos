@@ -75,6 +75,11 @@
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
+
+      # Let gh supply GitHub credentials, so `git push` works without a
+      # separate credential store or a PAT in a dotfile.
+      credential."https://github.com".helper = "!${pkgs.gh}/bin/gh auth git-credential";
+      credential."https://gist.github.com".helper = "!${pkgs.gh}/bin/gh auth git-credential";
     };
   };
 
