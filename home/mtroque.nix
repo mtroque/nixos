@@ -40,6 +40,19 @@
     defaultApplications."x-scheme-handler/terminal" = "com.mitchellh.ghostty.desktop";
   };
 
+  # Installing an icon theme doesn't switch to it -- GTK still looks up
+  # whatever `gtk-icon-theme-name` says. This module writes that into both
+  # settings.ini and the dconf key, which is what GTK4/libadwaita actually
+  # reads. DMS keeps owning colours via its own dank-colors.css in the same
+  # directories; these are separate files, so they don't fight.
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+  };
+
   programs.ghostty = {
     enable = true;
     enableBashIntegration = true;

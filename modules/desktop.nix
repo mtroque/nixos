@@ -28,5 +28,6 @@
   # no plus sign. Adwaita is GTK's own default theme and supplies them.
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
+    papirus-icon-theme
   ];
 }
