@@ -1,6 +1,4 @@
-# Machine-specific configuration for this desktop.
-# Anything that would differ on another machine belongs here; anything you'd
-# want on every machine belongs in ../../modules/.
+# Machine-specific configuration. Anything reusable belongs in ../../modules/.
 { ... }:
 
 {
@@ -17,17 +15,15 @@
 
   networking.hostName = "nixos";
 
-  # Bootloader. systemd-boot, EFI.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Keep the newest two NixOS generations in the boot menu: the current one
-  # plus the previous, so a bad switch can still be escaped from the menu.
-  # Auto-detected entries (Windows, firmware setup) are not generations and
-  # are unaffected by this limit.
+  # Current generation plus the previous, so a bad switch stays escapable.
+  # Windows and firmware entries are auto-detected, not generations, so this
+  # limit does not affect them.
   boot.loader.systemd-boot.configurationLimit = 2;
 
-  # Your user account. The password is set imperatively with `passwd`, not here.
+  # Password is set with `passwd`, not here.
   users.users.mtroque = {
     isNormalUser = true;
     description = "mtroque";
@@ -37,8 +33,7 @@
     ];
   };
 
-  # The NixOS release this machine was first installed with. This is a
-  # compatibility marker for on-disk state (databases, etc.) and is NOT a
-  # version to keep bumping -- leave it alone even after you upgrade NixOS.
+  # The release this machine was installed with: a compatibility marker for
+  # on-disk state, NOT a version to bump when you upgrade NixOS.
   system.stateVersion = "26.05";
 }

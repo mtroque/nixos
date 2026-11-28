@@ -1,9 +1,7 @@
 {
   "_comment": [
-    "Deliberate DankMaterialShell settings, applied by scripts/apply-dms-settings.sh.",
-    "This is an OVERLAY, not a full settings.json: only keys listed here are",
-    "forced, everything else DMS owns is left untouched. Keep it minimal so DMS",
-    "version upgrades that add new keys don't fight this file."
+    "Overlay applied by scripts/apply-dms-settings.sh: only these keys are",
+    "forced. Keep it minimal so DMS upgrades adding keys do not fight it."
   ],
 
   "wallpaperPath": "WALLPAPER_DIR/landscape2.jpg",

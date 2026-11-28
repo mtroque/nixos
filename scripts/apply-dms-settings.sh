@@ -2,12 +2,9 @@
 #
 # Apply this repo's deliberate DankMaterialShell settings.
 #
-# DMS owns ~/.config/DankMaterialShell/settings.json and rewrites it constantly
-# as you click around its GUI, so the file itself can't live in git. Instead
-# dms/settings-overlay.json holds only the keys we actually chose, and this
-# script merges them in -- leaving every other key DMS manages alone.
-#
-# Safe to run repeatedly; it is idempotent.
+# DMS rewrites settings.json as you use its GUI, so the file cannot live in
+# git. dms/settings-overlay.json holds only the keys we chose, and this merges
+# them in, leaving everything else DMS manages alone. Idempotent.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -23,8 +20,8 @@ command -v dms >/dev/null || die "dms is not installed -- is DankMaterialShell e
 [ -f "$OVERLAY" ] || die "missing overlay: $OVERLAY"
 
 # --- wallpapers ------------------------------------------------------------
-# Copied rather than symlinked so the directory stays writable: you can drop a
-# new wallpaper in without a rebuild. Existing files are never overwritten.
+# Copied, not symlinked, so the directory stays writable and you can add
+# wallpapers without a rebuild. Existing files are never overwritten.
 mkdir -p "$WALLPAPER_DIR"
 for src in "$WALLPAPER_SRC"/*; do
   [ -e "$src" ] || continue
@@ -44,11 +41,9 @@ cp "$SETTINGS" "$backup"
 # Keep only the five most recent backups; this script is meant to be re-run.
 ls -1t "$SETTINGS".bak.* 2>/dev/null | tail -n +6 | while read -r old; do rm -f "$old"; done
 
-# Two different merge strategies, because they behave differently:
-#   * top-level scalars   -> recursive merge (`*`), overlay wins
-#   * barConfigs          -> merged field-by-field into the EXISTING bar object,
-#                            because a wholesale array replacement would drop
-#                            the ~40 other bar keys DMS stores alongside ours
+# Two merge strategies: top-level scalars merge recursively, but barConfigs is
+# merged field-by-field into the existing bar object -- replacing the array
+# wholesale would drop the ~40 other bar keys DMS stores alongside ours.
 merged="$(jq \
   --slurpfile ov "$OVERLAY" \
   --arg wpdir "$WALLPAPER_DIR" \
@@ -69,16 +64,15 @@ printf '%s\n' "$merged" > "$SETTINGS"
 echo "merged overlay into $SETTINGS (backup: $backup)"
 
 # --- apply -----------------------------------------------------------------
-# DMS only re-reads settings.json at startup, so an external edit needs a
-# restart before the bar reflects it.
+# DMS only re-reads settings.json at startup.
 if pgrep -f 'quickshell.*dms|dms-shell' >/dev/null 2>&1; then
   dms restart >/dev/null 2>&1 || true
   echo "restarted DMS"
   sleep 3
 fi
 
-# The wallpaper is applied through IPC rather than the settings file, because
-# setting it also triggers matugen to regenerate every app's palette.
+# Via IPC, not the settings file: this also triggers matugen to regenerate
+# every app's palette.
 wallpaper="$(jq -r --arg wpdir "$WALLPAPER_DIR" '.wallpaperPath // empty | sub("WALLPAPER_DIR"; $wpdir)' "$OVERLAY")"
 if [ -n "$wallpaper" ] && [ -f "$wallpaper" ]; then
   dms ipc wallpaper set "$wallpaper" >/dev/null 2>&1 || true

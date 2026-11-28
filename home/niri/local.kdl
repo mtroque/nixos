@@ -1,29 +1,20 @@
-// Tracked in git at home/niri/local.kdl.
-//
-// Included last by config.kdl, so anything here overrides both niri's
-// defaults and the DMS-generated fragments in dms/. Put settings you want
-// owned by this repo rather than by the DMS settings GUI here.
+// Included last by config.kdl, so everything here wins over both niri's
+// defaults and the DMS-generated fragments in dms/.
 
 layout {
-    // Spacing between tiled windows, and between windows and the screen
-    // edge, in logical pixels. DMS's dms/layout.kdl sets this to 4.
+    // DMS's dms/layout.kdl sets this to 4.
     gaps 16
 }
 
 binds {
-    // A second `binds` node is fine here: niri merges bind definitions across
-    // includes, so these add to the set in config.kdl rather than replacing it.
-
+    // A second `binds` node is fine: niri merges these across includes rather
+    // than replacing the set in config.kdl.
     Mod+B hotkey-overlay-title="Open Firefox" { spawn "firefox"; }
-
-    // DMS's spotlight search, which also replaces the app-launcher bind that
-    // niri suggests (Mod+D spawning fuzzel, which isn't installed).
     Mod+Space hotkey-overlay-title="Spotlight Search" { spawn "dms" "ipc" "spotlight" "toggle"; }
 }
 
 gestures {
-    // Disable the top-left hot corner that opens the overview. Mod+O still
-    // toggles it, as does a four-finger swipe up on a touchpad.
+    // Top-left hot corner opened the overview by accident. Mod+O still does.
     hot-corners {
         off
     }

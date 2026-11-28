@@ -1,5 +1,5 @@
-# stablyai/orca -- "Orca", an agentic IDE. Not in nixpkgs, and upstream ships
-# only an .rpm for Linux, so this repackages the official x86_64 release.
+# Orca, an agentic IDE. Not in nixpkgs and upstream ships only an .rpm for
+# Linux, so this repackages the official x86_64 release.
 #
 # To update: bump `version`, then get the new hash with
 #   nix store prefetch-file --hash-type sha256 <the url below>
@@ -64,8 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
   ];
 
-  # The Chromium runtime set. autoPatchelfHook rewrites the prebuilt binary's
-  # interpreter and RPATH to point at these.
+  # The Chromium runtime set; autoPatchelfHook rewrites the prebuilt binary to
+  # point at these.
   buildInputs = [
     alsa-lib
     at-spi2-atk
@@ -102,8 +102,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxshmfence
   ];
 
-  # dlopen()ed at runtime rather than linked, so autoPatchelf can't find them
-  # by reading the ELF headers.
+  # dlopen()ed rather than linked, so autoPatchelf cannot find them in the ELF
+  # headers.
   runtimeDependencies = [
     libgbm
     libglvnd
@@ -117,16 +117,14 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postUnpack
   '';
 
-  # The bundle ships musl-linked copies of some native modules alongside the
-  # glibc ones. They are never loaded on a glibc system, so leave them
-  # unpatched rather than dragging in a musl libc to satisfy them.
+  # The bundle ships musl-linked copies of some native modules beside the glibc
+  # ones. Never loaded here, so leave them unpatched.
   autoPatchelfIgnoreMissingDeps = [ "libc.musl-x86_64.so.1" ];
 
   dontConfigure = true;
   dontBuild = true;
 
-  # Wrap manually so the GTK/GSettings environment and our own flags end up in
-  # one wrapper instead of two nested ones.
+  # Wrap manually so GTK env and our flags land in one wrapper, not two.
   dontWrapGApps = true;
 
   installPhase = ''
@@ -135,10 +133,9 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/libexec
     cp -r opt/Orca $out/libexec/orca
 
-    # Chromium's setuid sandbox helper can't be setuid root inside the nix
-    # store. If it's present but not setuid, Electron refuses to start; with it
-    # gone, Chromium falls back to the unprivileged user-namespace sandbox,
-    # which NixOS permits. So removing it is what keeps the sandbox on.
+    # Present-but-not-setuid makes Electron refuse to start, and it cannot be
+    # setuid root in the store. Removing it falls back to the unprivileged
+    # user-namespace sandbox, which NixOS permits -- so this keeps the sandbox.
     rm -f $out/libexec/orca/chrome-sandbox
 
     install -Dm644 usr/share/applications/orca-ide.desktop \

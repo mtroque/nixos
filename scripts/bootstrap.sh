@@ -2,11 +2,8 @@
 #
 # Bring a freshly-switched machine up to the full setup.
 #
-# `nixos-rebuild switch` handles everything declarative. This script covers
-# the leftovers: state owned by applications that rewrite their own config at
-# runtime, which therefore cannot live in the Nix store.
-#
-# Run it after your first successful switch. Safe to re-run.
+# nixos-rebuild handles everything declarative; this covers the leftovers --
+# state owned by apps that rewrite their own config at runtime. Safe to re-run.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

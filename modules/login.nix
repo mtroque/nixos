@@ -1,7 +1,5 @@
-# How the machine gets from power-on to a desktop.
-#
-# greetd replaces the plain getty on tty1 and starts niri directly, so there's
-# no TTY login and no running `niri-session` by hand.
+# Power-on to desktop: greetd replaces the getty on VT1 and starts niri
+# directly, so there is no TTY login and no manual `niri-session`.
 {
   config,
   lib,
@@ -17,17 +15,15 @@ in
     enable = true;
 
     settings = {
-      # Runs once, on boot: log straight in as mtroque with no prompt.
+      # On boot: straight in, no prompt.
       initial_session = {
         command = niri-session;
         user = "mtroque";
       };
 
-      # Used every time after that -- i.e. when the session exits, whether
-      # because you logged out or because niri failed to start. Without a
-      # separate entry here, greetd would re-run the passwordless autologin,
-      # and a session that crashes on startup would loop forever with no way
-      # to get a shell. This greeter is the escape hatch.
+      # Used whenever the session exits. A greeter rather than a repeat of the
+      # autologin, so a session that crashes on startup cannot loop forever
+      # and lock you out.
       default_session = {
         command = "${lib.getExe pkgs.tuigreet} --time --remember --cmd ${niri-session}";
         user = "greeter";
@@ -35,8 +31,6 @@ in
     };
   };
 
-  # Autologin means nothing ever types a password at login, so the
-  # gnome-keyring login keyring cannot be unlocked by one. Keyring-backed
-  # secrets will prompt on first use per boot instead. 1Password is unaffected
-  # -- it has always asked for its own password.
+  # No password is typed at login, so the gnome-keyring login keyring cannot
+  # be unlocked by one: keyring-backed secrets prompt once per boot instead.
 }

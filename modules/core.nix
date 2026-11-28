@@ -1,27 +1,25 @@
-# Baseline system settings: the Nix daemon itself, networking, locale, time.
+# Baseline: Nix daemon, networking, locale, time.
 { pkgs, ... }:
 
 {
   nix.settings = {
-    # Required for `nixos-rebuild --flake` and the modern `nix` CLI.
+    # Required by `nixos-rebuild --flake`.
     experimental-features = [
       "nix-command"
       "flakes"
     ];
 
-    # Lets your user run builds that need elevated trust (e.g. using a
-    # binary cache you add later) without sudo.
+    # Lets this user add binary caches without sudo.
     trusted-users = [
       "root"
       "mtroque"
     ];
 
-    # Hardlink identical files in the store. Saves a lot of disk over time.
+    # Hardlink identical store files.
     auto-optimise-store = true;
   };
 
-  # Garbage-collect old generations weekly so /nix doesn't grow forever.
-  # Old generations are your rollback targets, so keep two weeks of them.
+  # Old generations are rollback targets, so keep two weeks of them.
   nix.gc = {
     automatic = true;
     dates = "weekly";
@@ -47,8 +45,7 @@
     LC_TIME = "en_PH.UTF-8";
   };
 
-  # Tools you want available even when logged in as root or in a rescue shell.
-  # User-facing programs belong in home/mtroque.nix instead.
+  # Only what a root or rescue shell needs; user programs go in home/.
   environment.systemPackages = with pkgs; [
     git
     nano

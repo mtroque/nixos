@@ -1,12 +1,12 @@
-# Applications that need system-level support -- a daemon, a setuid helper, or
-# a polkit rule -- so they can't just be a home-manager package.
+# Apps needing system-level support (daemon, setuid helper, polkit rule),
+# so they cannot just be home-manager packages.
 { ... }:
 
 {
   programs.firefox.enable = true;
 
-  # CLI `op` plus the GUI. The GUI needs polkit to authorise unlocking, and
-  # browser integration needs the browser on an allowlist.
+  # The GUI needs polkit to authorise unlocking; browser integration needs
+  # the browser on an allowlist.
   programs._1password.enable = true;
   programs._1password-gui = {
     enable = true;

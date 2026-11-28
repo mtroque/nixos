@@ -1,19 +1,18 @@
-# Graphical session: niri (scrollable-tiling Wayland compositor) and
-# DankMaterialShell, plus the bits a Wayland desktop expects to exist.
+# Graphical session: niri and DankMaterialShell, plus what a Wayland desktop
+# expects to exist.
 { pkgs, ... }:
 
 {
   programs.niri.enable = true;
   programs.dms-shell.enable = true;
 
-  # Keyboard layout. Applies to the Wayland session too, despite the
-  # `services.xserver` prefix.
+  # Applies to Wayland too, despite the `services.xserver` prefix.
   services.xserver.xkb = {
     layout = "ph";
     variant = "";
   };
 
-  # Secret store used by browsers and many GTK apps to save credentials.
+  # Credential store for browsers and GTK apps.
   services.gnome.gnome-keyring.enable = true;
 
   fonts.packages = with pkgs; [
@@ -21,17 +20,14 @@
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
 
-    # GTK's built-in default UI font is Cantarell. With it absent, fontconfig
-    # substituted DejaVu Sans -- a much wider face -- which is why window
-    # titlebars and Firefox's tab strip looked stretched. Adwaita Sans is what
-    # current GTK/libadwaita is actually designed around.
+    # GTK defaults to Cantarell; absent it, fontconfig substitutes the much
+    # wider DejaVu Sans and chrome looks stretched.
     adwaita-fonts
   ];
 
-  # Without an icon theme the only one present is `hicolor`, which is just the
-  # bare fallback directory. GTK then fails to resolve named symbolic icons
-  # and draws placeholders instead -- that's why Ghostty's new-tab button had
-  # no plus sign. Adwaita is GTK's own default theme and supplies them.
+  # `hicolor` alone is just the bare fallback directory, leaving GTK unable to
+  # resolve symbolic icons -- buttons render as placeholders. Adwaita supplies
+  # them; Papirus is the theme actually selected, in home/mtroque.nix.
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
     papirus-icon-theme

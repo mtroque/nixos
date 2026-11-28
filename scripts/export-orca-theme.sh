@@ -1,17 +1,13 @@
 #!/usr/bin/env bash
 #
-# Translate the current DMS/matugen palette into Orca's terminal theme colours.
+# Translate the current DMS/matugen palette into Orca's terminal colours.
 #
-# Why this is a script and not config: Orca keeps its settings in a SQLite
-# database owned by a running daemon, and its themes are plugins verified by
-# content hash. Neither can be written safely from outside the app. So this
-# prints the values for you to paste into Orca's own settings UI instead.
+# Orca keeps settings in a SQLite DB owned by a running daemon and verifies
+# theme plugins by content hash, so neither can be written safely from
+# outside. This prints values to paste into Orca's own settings UI instead.
+# Its chrome is set to `match-terminal`, so that retints the whole app.
 #
-# Orca's app chrome is set to `match-terminal`, so fixing the terminal colours
-# retints the whole application.
-#
-# Re-run this after changing wallpaper -- DMS regenerates its palette, but
-# Orca does not follow.
+# Re-run after changing wallpaper: DMS regenerates its palette, Orca will not.
 set -euo pipefail
 
 SRC="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes/dankcolors"

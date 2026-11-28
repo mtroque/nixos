@@ -5,14 +5,10 @@
   services.jellyfin = {
     enable = true;
 
-    # Opens TCP 8096/8920 and the UDP discovery ports so other devices on your
-    # LAN can reach the server. Set to false if you only ever watch locally --
-    # the web UI stays available at http://localhost:8096 either way.
+    # Opens 8096/8920 to the LAN. false still leaves localhost:8096 working.
     openFirewall = true;
   };
 
-  # The service runs as its own `jellyfin` user, with state under
-  # /var/lib/jellyfin. Finish setup (admin account, libraries) in the web UI at
-  # http://localhost:8096 -- that configuration lives in the service's state
-  # directory, not in this repo.
+  # Admin account and libraries are configured in the web UI and live in
+  # /var/lib/jellyfin, not in this repo.
 }
