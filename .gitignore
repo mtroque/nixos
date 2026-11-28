@@ -1,0 +1,11 @@
+# Build outputs from `nixos-rebuild build` / `nix build`
+result
+result-*
+
+# Backups home-manager makes when it displaces an existing dotfile
+*.hm-bak
+
+# Never commit secrets. Use sops-nix or agenix if you need secrets in the repo.
+*.key
+*.pem
+secrets/
