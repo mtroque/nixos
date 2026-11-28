@@ -378,8 +378,8 @@ binds {
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
-    // You can also move the mouse into the top-left hot corner,
-    // or do a four-finger swipe up on a touchpad.
+    // The top-left hot corner is disabled in local.kdl, so this bind (or a
+    // four-finger swipe up on a touchpad) is how you get there.
     Mod+O repeat=false { toggle-overview; }
 
     Mod+Q repeat=false { close-window; }

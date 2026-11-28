@@ -20,3 +20,11 @@ binds {
     // niri suggests (Mod+D spawning fuzzel, which isn't installed).
     Mod+Space hotkey-overlay-title="Spotlight Search" { spawn "dms" "ipc" "spotlight" "toggle"; }
 }
+
+gestures {
+    // Disable the top-left hot corner that opens the overview. Mod+O still
+    // toggles it, as does a four-finger swipe up on a touchpad.
+    hot-corners {
+        off
+    }
+}
