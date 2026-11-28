@@ -21,9 +21,11 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Show only the newest NixOS generation in the boot menu. Auto-detected
-  # entries (Windows, firmware setup) are not generations and still appear.
-  boot.loader.systemd-boot.configurationLimit = 1;
+  # Keep the newest two NixOS generations in the boot menu: the current one
+  # plus the previous, so a bad switch can still be escaped from the menu.
+  # Auto-detected entries (Windows, firmware setup) are not generations and
+  # are unaffected by this limit.
+  boot.loader.systemd-boot.configurationLimit = 2;
 
   # Your user account. The password is set imperatively with `passwd`, not here.
   users.users.mtroque = {
