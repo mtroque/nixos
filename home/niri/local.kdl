@@ -14,6 +14,10 @@ binds {
     // yazi is a TUI, so it needs a terminal wrapped around it.
     Mod+E hotkey-overlay-title="File Manager: yazi" { spawn "ghostty" "-e" "yazi"; }
 
+    // niri's built-in region snipper, same action as Print. No extra tool
+    // needed: it copies to the clipboard and saves to screenshot-path.
+    Mod+Shift+S hotkey-overlay-title="Screenshot a Region" { screenshot; }
+
     Mod+Space hotkey-overlay-title="Spotlight Search" { spawn "dms" "ipc" "spotlight" "toggle"; }
 }
 
