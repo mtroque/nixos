@@ -35,11 +35,34 @@
   # out to xdg-terminal-exec to open "a terminal".
   xdg.configFile."xdg-terminals.list".text = "com.mitchellh.ghostty.desktop\n";
 
-  # For apps that ask the desktop portal to open a terminal.
+  # --- Default applications --------------------------------------------------
+  # Enabling this makes home-manager own ~/.config/mimeapps.list outright, so
+  # every association has to be declared here -- anything set by hand or by an
+  # installer is replaced on the next switch.
   xdg.mimeApps = {
     enable = true;
-    defaultApplications."x-scheme-handler/terminal" = "com.mitchellh.ghostty.desktop";
+    defaultApplications = {
+      # Firefox as the default browser. http/https cover links from other
+      # apps; text/html covers opening a local .html file.
+      "text/html" = "firefox.desktop";
+      "application/xhtml+xml" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+      "x-scheme-handler/about" = "firefox.desktop";
+      "x-scheme-handler/unknown" = "firefox.desktop";
+
+      # For apps that ask the desktop portal to open a terminal.
+      "x-scheme-handler/terminal" = "com.mitchellh.ghostty.desktop";
+
+      # Claude Code installs this handler itself, into
+      # ~/.local/share/applications. It has to be repeated here because this
+      # module rewrites the whole file.
+      "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+    };
   };
+
+  # Read by CLI tools that want to open a page (git, gh, xdg-open fallbacks).
+  home.sessionVariables.BROWSER = "firefox";
 
   # Installing an icon theme doesn't switch to it -- GTK still looks up
   # whatever `gtk-icon-theme-name` says. This module writes that into both
