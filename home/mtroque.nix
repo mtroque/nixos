@@ -22,6 +22,7 @@
     antigravity
     orca-ide
     gh
+    jq
   ];
 
   # --- Default terminal ------------------------------------------------------

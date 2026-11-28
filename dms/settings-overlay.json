@@ -1,0 +1,31 @@
+{
+  "_comment": [
+    "Deliberate DankMaterialShell settings, applied by scripts/apply-dms-settings.sh.",
+    "This is an OVERLAY, not a full settings.json: only keys listed here are",
+    "forced, everything else DMS owns is left untouched. Keep it minimal so DMS",
+    "version upgrades that add new keys don't fight this file."
+  ],
+
+  "wallpaperPath": "WALLPAPER_DIR/landscape2.jpg",
+
+  "barConfigs": [
+    {
+      "leftWidgets": ["workspaceSwitcher"],
+      "centerWidgets": ["music", "clock", "notificationButton"],
+      "rightWidgets": ["systemTray", "clipboard", "controlCenterButton"],
+
+      "transparency": 0,
+      "widgetTransparency": 1,
+      "noBackground": false,
+      "spacing": 4
+    }
+  ],
+
+  "showWorkspaceApps": false,
+  "showOccupiedWorkspacesOnly": false,
+
+  "use24HourClock": true,
+
+  "matugenTemplateKitty": false,
+  "matugenTemplateGhostty": true
+}
