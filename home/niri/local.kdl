@@ -15,6 +15,13 @@ cursor {
     xcursor-size 24
 }
 
+environment {
+    // Points X11 apps at the xwayland-satellite instance started by the
+    // systemd user service in home/desktop.nix. Without this, anything
+    // X11-only -- Steam, for one -- fails with "cannot open display".
+    DISPLAY ":0"
+}
+
 gestures {
     // Top-left hot corner opened the overview by accident. Mod+K lists binds.
     hot-corners {

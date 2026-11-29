@@ -61,6 +61,27 @@
     gtk.enable = true;
   };
 
+  # niri is Wayland-only and ships no XWayland, so X11 apps -- Steam, most
+  # games, older Electron builds -- cannot start at all. xwayland-satellite
+  # provides an X server on demand; niri/local.kdl sets DISPLAY=:0 to match.
+  systemd.user.services.xwayland-satellite = {
+    Unit = {
+      Description = "XWayland outside the compositor, for X11-only apps";
+      BindsTo = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      Type = "notify";
+      # The satellite signals readiness from a child process.
+      NotifyAccess = "all";
+      ExecStart = "${pkgs.xwayland-satellite}/bin/xwayland-satellite :0";
+      StandardOutput = "journal";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   # niri resolves relative includes next to the symlink rather than next to
   # the store path, which is what lets config.kdl pull in the mutable
   # DMS-generated fragments in ~/.config/niri/dms/.
