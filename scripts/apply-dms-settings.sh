@@ -32,6 +32,17 @@ for src in "$WALLPAPER_SRC"/*; do
   fi
 done
 
+# --- stale keybind fragment -------------------------------------------------
+# niri never includes dms/binds.kdl (binds live in config.kdl so git owns
+# them), but DMS's keybind cheatsheet still reads it and its generated entry
+# names whichever terminal DMS auto-detected. Emptying the file keeps the
+# cheatsheet showing the real binds. DMS recreates it empty, which is inert.
+NIRI_DMS_BINDS="${XDG_CONFIG_HOME:-$HOME/.config}/niri/dms/binds.kdl"
+if [ -s "$NIRI_DMS_BINDS" ]; then
+  : > "$NIRI_DMS_BINDS"
+  echo "emptied stale $NIRI_DMS_BINDS"
+fi
+
 # --- settings --------------------------------------------------------------
 [ -f "$SETTINGS" ] || die "no DMS settings at $SETTINGS -- launch DMS once first"
 
