@@ -30,7 +30,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs; };
-            home-manager.users.mtroque = import ./home/mtroque.nix;
+            home-manager.users.mtroque = import ./home;
 
             # Displace pre-existing dotfiles instead of failing the rebuild.
             home-manager.backupFileExtension = "hm-bak";

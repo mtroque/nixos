@@ -1,28 +1,22 @@
 // Included last by config.kdl, so everything here wins over both niri's
 // defaults and the DMS-generated fragments in dms/.
+//
+// Keybinds live in config.kdl instead, because the hotkey overlay lists them
+// in config order and these would otherwise land at the bottom.
 
 layout {
     // DMS's dms/layout.kdl sets this to 4.
     gaps 16
 }
 
-binds {
-    // A second `binds` node is fine: niri merges these across includes rather
-    // than replacing the set in config.kdl.
-    Mod+B hotkey-overlay-title="Open Firefox" { spawn "firefox"; }
-
-    // yazi is a TUI, so it needs a terminal wrapped around it.
-    Mod+E hotkey-overlay-title="File Manager: yazi" { spawn "ghostty" "-e" "yazi"; }
-
-    // niri's built-in region snipper, same action as Print. No extra tool
-    // needed: it copies to the clipboard and saves to screenshot-path.
-    Mod+Shift+S hotkey-overlay-title="Screenshot a Region" { screenshot; }
-
-    Mod+Space hotkey-overlay-title="Spotlight Search" { spawn "dms" "ipc" "spotlight" "toggle"; }
+cursor {
+    // Overrides dms/cursor.kdl, which sets only the size.
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 24
 }
 
 gestures {
-    // Top-left hot corner opened the overview by accident. Mod+O still does.
+    // Top-left hot corner opened the overview by accident. Mod+K lists binds.
     hot-corners {
         off
     }

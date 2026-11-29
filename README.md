@@ -11,7 +11,7 @@ NixOS configuration for my machines, as a flake.
 | `hosts/<name>/` | Per-machine config: bootloader, hostname, hardware scan |
 | `modules/` | Reusable system config shared by every host |
 | `pkgs/` | Packages not in nixpkgs, exposed via the overlay in `modules/overlays.nix` |
-| `home/<user>.nix` | Home-manager config: user packages and dotfiles |
+| `home/` | Home-manager config, split by area (packages, shell, terminal, desktop, git) |
 
 ## Rebuilding
 
