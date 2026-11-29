@@ -19,6 +19,11 @@
       la = "ls -lah";
       # Rebuild from this repo without retyping the flake path.
       rebuild = "sudo nixos-rebuild switch --flake ~/nixos#nixos";
+
+      # Vercel ships no nixpkgs package, so run it straight from npm. Always
+      # current, but needs network on first use each time the npx cache is
+      # garbage-collected.
+      vercel = "npx --yes vercel@latest";
     };
   };
 
