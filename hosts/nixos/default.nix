@@ -8,6 +8,7 @@
     ../../modules/core.nix
     ../../modules/desktop.nix
     ../../modules/apps.nix
+    ../../modules/dev.nix
     ../../modules/gaming.nix
     ../../modules/jellyfin.nix
     ../../modules/login.nix

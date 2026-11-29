@@ -33,8 +33,17 @@
         postInstall = (old.postInstall or "") + ''
           substituteInPlace $out/share/quickshell/dms/Modals/KeybindsModal.qml \
             --replace-fail \
+              'width: Math.min(keyText.implicitWidth + 12, 160)' \
+              'width: Math.min(keyText.implicitWidth + 12, 230)' \
+            --replace-fail \
               'width: Math.min(implicitWidth, 148)' \
-              'width: Math.min(implicitWidth, 148); wrapMode: Text.NoWrap' \
+              'width: Math.min(implicitWidth, 218); wrapMode: Text.NoWrap' \
+            --replace-fail \
+              'anchors.leftMargin: 170' \
+              'anchors.leftMargin: 240' \
+            --replace-fail \
+              'Math.floor(width / 350)' \
+              'Math.floor(width / 520)' \
             --replace-fail \
               'text: (modelData.key || "").replace(/\+/g, " + ")' \
               'text: (modelData.key || "").replace("Page_Down", "PgDn").replace("Page_Up", "PgUp").replace("WheelScrollDown", "WheelDn").replace("WheelScrollUp", "WheelUp").replace("WheelScrollRight", "WheelRt").replace("WheelScrollLeft", "WheelLt").replace(/\+/g, " + ")'

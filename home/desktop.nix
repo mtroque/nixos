@@ -61,6 +61,12 @@
     gtk.enable = true;
   };
 
+  # niri's environment block only covers processes niri itself spawns, so
+  # anything launched from the DMS launcher still had no DISPLAY. Putting it
+  # in environment.d gives it to the whole graphical session. Needs a
+  # re-login, since the user manager reads this at startup.
+  systemd.user.sessionVariables.DISPLAY = ":0";
+
   # niri is Wayland-only and ships no XWayland, so X11 apps -- Steam, most
   # games, older Electron builds -- cannot start at all. xwayland-satellite
   # provides an X server on demand; niri/local.kdl sets DISPLAY=:0 to match.
