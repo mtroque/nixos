@@ -24,6 +24,9 @@
       "x-scheme-handler/about" = "firefox.desktop";
       "x-scheme-handler/unknown" = "firefox.desktop";
 
+      # Firefox's built-in viewer; no separate PDF reader is installed.
+      "application/pdf" = "firefox.desktop";
+
       "x-scheme-handler/terminal" = "com.mitchellh.ghostty.desktop";
 
       # Claude Code registers this itself; repeated here because the file is
