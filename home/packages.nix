@@ -7,7 +7,6 @@
     # Agents and dev tooling
     claude-code
     codex
-    antigravity
     orca-ide
     gh
     jq

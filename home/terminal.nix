@@ -31,6 +31,10 @@
 
       copy-on-select = "clipboard";
 
+      # New tab. This is also Ghostty's own default; declared here so the
+      # repo is the record and an upstream change can't move it.
+      keybind = [ "ctrl+shift+t=new_tab" ];
+
       scrollback-limit = 10000000;
       confirm-close-surface = false;
     };
