@@ -12,6 +12,7 @@
     ../../modules/gaming.nix
     ../../modules/jellyfin.nix
     ../../modules/login.nix
+    ../../modules/nvidia.nix
     ../../modules/overlays.nix
   ];
 
