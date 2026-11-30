@@ -19,6 +19,19 @@
     }
   ],
 
+  "_sleep_comment": [
+    "DMS owns idle in the niri session. 0 disables a monitor outright --",
+    "IdleService.qml gates each one on `timeout > 0` -- so these keep the",
+    "screen, the lock and suspend from ever firing on idle. Pinned because",
+    "settings.json is DMS's to rewrite. See modules/no-sleep.nix."
+  ],
+  "acMonitorTimeout": 0,
+  "acLockTimeout": 0,
+  "acSuspendTimeout": 0,
+  "batteryMonitorTimeout": 0,
+  "batteryLockTimeout": 0,
+  "batterySuspendTimeout": 0,
+
   "showWorkspaceApps": false,
   "showOccupiedWorkspacesOnly": false,
 
