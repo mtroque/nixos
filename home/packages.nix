@@ -13,6 +13,10 @@
     jq
     rclone
 
+    # wl-copy/wl-paste: the Wayland clipboard from a shell. Orca carries its
+    # own copy in its wrapper; this is for everything else.
+    wl-clipboard
+
     discord
 
     # Toolchains for the projects in ~. Node 24 because one package.json

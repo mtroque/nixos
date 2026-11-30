@@ -11,6 +11,8 @@
   autoPatchelfHook,
   makeWrapper,
   wrapGAppsHook3,
+  wl-clipboard,
+  xclip,
   alsa-lib,
   at-spi2-atk,
   at-spi2-core,
@@ -148,8 +150,15 @@ stdenv.mkDerivation (finalAttrs: {
       install -Dm644 "$icon" "$out/share/icons/hicolor/$(basename "$dir")/apps/orca-ide.png"
     done
 
+    # "Copy file/image to clipboard" is not done through Electron: the main
+    # process shells out to wl-copy, falling back to xclip under X11. Neither
+    # is in nixpkgs' default PATH, so without this the copy silently fails.
     makeWrapper $out/libexec/orca/orca-ide $out/bin/orca-ide \
       "''${gappsWrapperArgs[@]}" \
+      --prefix PATH : ${lib.makeBinPath [
+        wl-clipboard
+        xclip
+      ]} \
       --add-flags "--ozone-platform-hint=auto" \
       --add-flags "--enable-features=WaylandWindowDecorations"
 
