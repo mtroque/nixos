@@ -6,6 +6,9 @@
     (final: prev: {
       orca-ide = final.callPackage ../pkgs/orca-ide.nix { };
 
+      # `agy`. Not the `antigravity` editor -- see pkgs/antigravity-cli.nix.
+      antigravity-cli = final.callPackage ../pkgs/antigravity-cli.nix { };
+
       # Two fixes to the DMS keybind panel (Mod+K):
       #
       #  1. The key badge sets a width but never a wrapMode, and DMS's

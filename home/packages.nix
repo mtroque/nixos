@@ -7,6 +7,7 @@
     # Agents and dev tooling
     claude-code
     codex
+    antigravity-cli # `agy`
     orca-ide
     gh
     jq
