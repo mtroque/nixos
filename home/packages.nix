@@ -11,6 +11,7 @@
     orca-ide
     gh
     jq
+    rclone
 
     discord
 
