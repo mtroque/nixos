@@ -7,8 +7,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796088345,
-        "narHash": "sha256-Y4K0QiZwuj07JG0R5FTtUHQ7vYAz6xRrtPh1TsEt+HQ=",
+        "lastModified": 1796113873,
+        "narHash": "sha256-7syvegLHHMFwxyeF4ByY7XzBxQIp3bRQAahXsoe+JyA=",
         "path": "/home/mtroque/dms-agent-pulse",
         "type": "path"
       },
