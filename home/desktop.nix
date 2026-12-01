@@ -125,6 +125,8 @@
   '';
 
   xdg.configFile."matugen/config.toml".text = ''
+    [config]
+
     [templates.strata]
     input_path = "~/.config/matugen/templates/strata-theme.toml"
     output_path = "~/.config/strata/themes/matugen.toml"
