@@ -149,19 +149,18 @@ stdenv.mkDerivation (finalAttrs: {
       install -Dm644 "$icon" "$out/share/icons/hicolor/$(basename "$dir")/apps/orca-ide.png"
     done
 
-    # "Copy file/image to clipboard" is not done through Electron: the main
-    # process shells out to wl-copy under Wayland. Keep xclip off PATH because
-    # Orca's integrated terminal inherits this PATH and TUIs (like agy via
-    # atotto/clipboard) pick xclip over OSC 52 when DISPLAY is set by
-    # xwayland-satellite, writing to an isolated X11 clipboard instead of
-    # Wayland's.
+    # "Copy file/image to clipboard" shells out to wl-copy (keeping xclip off
+    # PATH so terminal TUIs like agy use OSC 52 instead of writing to an
+    # isolated X11 clipboard). Run under XWayland (--ozone-platform=x11) because
+    # Electron 45's Wayland backend silently drops clipboard.writeText() calls
+    # from async OSC 52 / terminal writes on niri; xwayland-satellite bridges
+    # X11 clipboard writes to Wayland when Orca is focused.
     makeWrapper $out/libexec/orca/orca-ide $out/bin/orca-ide \
       "''${gappsWrapperArgs[@]}" \
       --prefix PATH : ${lib.makeBinPath [
         wl-clipboard
       ]} \
-      --add-flags "--ozone-platform-hint=auto" \
-      --add-flags "--enable-features=WaylandWindowDecorations"
+      --add-flags "--ozone-platform=x11"
 
     runHook postInstall
   '';
