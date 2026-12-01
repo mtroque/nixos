@@ -12,7 +12,6 @@
   makeWrapper,
   wrapGAppsHook3,
   wl-clipboard,
-  xclip,
   alsa-lib,
   at-spi2-atk,
   at-spi2-core,
@@ -151,13 +150,15 @@ stdenv.mkDerivation (finalAttrs: {
     done
 
     # "Copy file/image to clipboard" is not done through Electron: the main
-    # process shells out to wl-copy, falling back to xclip under X11. Neither
-    # is in nixpkgs' default PATH, so without this the copy silently fails.
+    # process shells out to wl-copy under Wayland. Keep xclip off PATH because
+    # Orca's integrated terminal inherits this PATH and TUIs (like agy via
+    # atotto/clipboard) pick xclip over OSC 52 when DISPLAY is set by
+    # xwayland-satellite, writing to an isolated X11 clipboard instead of
+    # Wayland's.
     makeWrapper $out/libexec/orca/orca-ide $out/bin/orca-ide \
       "''${gappsWrapperArgs[@]}" \
       --prefix PATH : ${lib.makeBinPath [
         wl-clipboard
-        xclip
       ]} \
       --add-flags "--ozone-platform-hint=auto" \
       --add-flags "--enable-features=WaylandWindowDecorations"
