@@ -29,6 +29,8 @@
 
       "x-scheme-handler/terminal" = "com.mitchellh.ghostty.desktop";
 
+      "inode/directory" = "io.github.lgse.Strata.desktop";
+
       # Claude Code registers this itself; repeated here because the file is
       # rewritten wholesale.
       "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";

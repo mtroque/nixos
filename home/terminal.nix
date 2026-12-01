@@ -1,4 +1,4 @@
-# Ghostty, plus yazi as the file manager it hosts.
+# Ghostty terminal emulator.
 { ... }:
 
 {
@@ -38,13 +38,5 @@
       scrollback-limit = 10000000;
       confirm-close-surface = false;
     };
-  };
-
-  # Terminal file manager, opened with Mod+E. Image previews work because
-  # Ghostty implements the Kitty graphics protocol.
-  programs.yazi = {
-    enable = true;
-    # Adds a `y` wrapper that leaves the shell in the directory you quit from.
-    enableBashIntegration = true;
   };
 }

@@ -27,7 +27,7 @@
     };
   };
 
-  # Directory jumping, used by yazi's `z` as well as the shell.
+  # Directory jumping for the shell.
   programs.zoxide = {
     enable = true;
     enableBashIntegration = true;

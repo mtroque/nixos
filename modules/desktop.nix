@@ -1,10 +1,32 @@
 # Graphical session: niri and DankMaterialShell, plus what a Wayland desktop
 # expects to exist.
-{ pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 
+let
+  strata = inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
-  programs.niri.enable = true;
+  programs.niri = {
+    enable = true;
+    # Disable the default nautilus D-Bus service so Strata owns FileManager1
+    # and the file-chooser portal instead.
+    useNautilus = false;
+  };
   programs.dms-shell.enable = true;
+
+  # Strata file manager and its Nix-managed desktop integrations (portal +
+  # FileManager1 D-Bus service). Upstream's runtime installers refuse under
+  # Nix because store paths go stale across updates.
+  xdg.portal.extraPortals = [ strata.fileChooserPortal ];
+  xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [
+    "strata"
+    "gtk"
+  ];
+  services.dbus.packages = [ strata.fileManagerService ];
+
+  # Needed by Strata for network shares and disk management.
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
 
   # Applies to Wayland too, despite the `services.xserver` prefix.
   services.xserver.xkb = {
@@ -31,5 +53,6 @@
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
     papirus-icon-theme
+    strata
   ];
 }

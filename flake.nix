@@ -10,6 +10,8 @@
       # Keep home-manager on the same nixpkgs as the system.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    strata.url = "github:lgse/strata";
   };
 
   outputs =

@@ -30,8 +30,7 @@
     python312
     uv
 
-    # Optional yazi helpers: without these it still runs, but loses previews
-    # and the fuzzy jump/search integrations.
+    # CLI search, archive, and media inspection helpers.
     fd
     ripgrep
     fzf

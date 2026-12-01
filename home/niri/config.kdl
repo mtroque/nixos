@@ -358,7 +358,7 @@ binds {
     // Applications. These are first so they head the hotkey overlay.
     Mod+Space hotkey-overlay-title="Open Spotlight Search" { spawn "dms" "ipc" "spotlight" "toggle"; }
     Mod+T hotkey-overlay-title="Open Terminal: ghostty" { spawn "ghostty"; }
-    Mod+E hotkey-overlay-title="Open File Manager: yazi" { spawn "ghostty" "-e" "yazi"; }
+    Mod+E hotkey-overlay-title="Open File Manager: Strata" { spawn "strata"; }
     Mod+B hotkey-overlay-title="Open Browser: Firefox" { spawn "firefox"; }
     Mod+I hotkey-overlay-title="Open IDE: orca" { spawn "orca-ide"; }
 
