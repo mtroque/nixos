@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "dms-agent-pulse": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796088345,
+        "narHash": "sha256-Y4K0QiZwuj07JG0R5FTtUHQ7vYAz6xRrtPh1TsEt+HQ=",
+        "path": "/home/mtroque/dms-agent-pulse",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/mtroque/dms-agent-pulse",
+        "type": "path"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -55,6 +72,7 @@
     },
     "root": {
       "inputs": {
+        "dms-agent-pulse": "dms-agent-pulse",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "strata": "strata"

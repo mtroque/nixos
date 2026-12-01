@@ -1,8 +1,13 @@
 # Desktop-level user config: default applications, GTK appearance, and the
 # niri config files.
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
+  imports = [
+    inputs.dms-agent-pulse.homeManagerModules.default
+  ];
+
+  services.dms-agent-pulse.enable = true;
   home.sessionVariables = {
     TERMINAL = "ghostty";
     BROWSER = "firefox";

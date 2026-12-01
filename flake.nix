@@ -12,6 +12,11 @@
     };
 
     strata.url = "github:lgse/strata";
+
+    dms-agent-pulse = {
+      url = "path:/home/mtroque/dms-agent-pulse";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
