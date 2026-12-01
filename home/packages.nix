@@ -25,7 +25,7 @@
     pnpm
     docker-compose
 
-    # FastAPI backend is FastAPI, requires-python >=3.12. uv manages the
+    # FastAPI backend (requires-python >=3.12). uv manages the
     # per-project virtualenv; the interpreter itself comes from here.
     python312
     uv
