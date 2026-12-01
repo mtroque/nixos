@@ -98,4 +98,51 @@
   # DMS-generated fragments in ~/.config/niri/dms/.
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
   xdg.configFile."niri/local.kdl".source = ./niri/local.kdl;
+
+  # Keep Strata's palette in sync with DMS wallpaper changes via matugen's
+  # user-template hook (`dms matugen generate` runs ~/.config/matugen/config.toml).
+  xdg.configFile."matugen/templates/strata-theme.toml".text = ''
+    name = "Matugen"
+    background = "{{colors.surface.default.hex}}"
+    surface = "{{colors.surface_container.default.hex}}"
+    text = "{{colors.on_surface.default.hex}}"
+    accent = "{{colors.primary.default.hex}}"
+    danger = "{{colors.error.default.hex}}"
+    muted = "{{colors.surface_container_high.default.hex}}"
+    highlight = "{{colors.secondary_container.default.hex}}"
+    border = "{{colors.outline_variant.default.hex}}"
+    dim_text = "{{colors.on_surface_variant.default.hex}}"
+    syntax_keyword = "{{colors.tertiary.default.hex}}"
+    syntax_string = "{{colors.secondary.default.hex}}"
+    syntax_constant = "{{colors.tertiary_fixed_dim.default.hex}}"
+    syntax_type = "{{colors.primary.default.hex}}"
+    syntax_preprocessor = "{{colors.on_surface_variant.default.hex}}"
+  '';
+
+  xdg.configFile."matugen/config.toml".text = ''
+    [templates.strata]
+    input_path = "~/.config/matugen/templates/strata-theme.toml"
+    output_path = "~/.config/strata/themes/matugen.toml"
+  '';
+
+  # Match the desktop's GTK UI font (Adwaita Sans) and Ghostty monospace font
+  # (JetBrainsMono Nerd Font), since Strata isolates itself from gtk-4.0 CSS.
+  xdg.configFile."strata/style.css".text = ''
+    window,
+    popover,
+    tooltip {
+      font-family: "Adwaita Sans", sans-serif;
+    }
+
+    .appearance-density-value,
+    .icons-thumbnail-value,
+    entry.preview-command-entry,
+    .diagnostics-detail,
+    .diagnostics-fix,
+    .preview-text,
+    .preview-text text,
+    .preview-source-lines {
+      font-family: "JetBrainsMono Nerd Font", monospace;
+    }
+  '';
 }
