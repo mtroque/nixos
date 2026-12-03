@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "baton": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796311149,
+        "narHash": "sha256-c7ZNTEJl5VoD5pFtPXDP6dc9t0vDNqEdV4Rv8Lf1kjs=",
+        "ref": "refs/heads/main",
+        "rev": "ec176ac83d781fd31bcbc02583db59f4515703ef",
+        "revCount": 1,
+        "type": "git",
+        "url": "file:///home/mtroque/baton"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/mtroque/baton"
+      }
+    },
     "dms-agent-pulse": {
       "inputs": {
         "nixpkgs": [
@@ -72,6 +92,7 @@
     },
     "root": {
       "inputs": {
+        "baton": "baton",
         "dms-agent-pulse": "dms-agent-pulse",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",

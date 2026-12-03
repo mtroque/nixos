@@ -17,6 +17,15 @@
       url = "path:/home/mtroque/dms-agent-pulse";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # git+file:, not path:, because the repo carries a ~200MB cargo target/
+    # directory. A path: input copies the whole tree into the store on every
+    # evaluation; git+file: takes only tracked files -- at the cost of needing
+    # a commit in ~/baton before a change is visible here.
+    baton = {
+      url = "git+file:///home/mtroque/baton";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

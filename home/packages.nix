@@ -1,6 +1,10 @@
 # User-facing programs. Things needed in a root or rescue shell belong in
 # modules/core.nix instead.
-{ pkgs, ... }:
+{
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
@@ -8,6 +12,12 @@
     claude-code
     codex
     antigravity-cli # `agy`
+
+    # Hands working context between the three agents above. Run `baton
+    # install` once after a rebuild to register its /baton skill and
+    # PreCompact hooks in each harness -- those are dotfile edits that merge
+    # into files other tools also write, so they are not declarative here.
+    inputs.baton.packages.${pkgs.stdenv.hostPlatform.system}.default
     orca-ide
     gh
     jq
