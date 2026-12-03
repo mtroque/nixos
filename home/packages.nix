@@ -18,6 +18,8 @@
     wl-clipboard
 
     discord
+    qbittorrent
+    onlyoffice-desktopeditors
 
     # Toolchains for the projects in ~. Node 24 because one package.json
     # pins "node": "24.x" and the rest want >=22.
