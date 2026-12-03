@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796311149,
-        "narHash": "sha256-c7ZNTEJl5VoD5pFtPXDP6dc9t0vDNqEdV4Rv8Lf1kjs=",
+        "lastModified": 1796312249,
+        "narHash": "sha256-KT+vfnQOFPjAOJ02dOXCkC9/TG3xlGADJU+tgie7wa4=",
         "ref": "refs/heads/main",
-        "rev": "ec176ac83d781fd31bcbc02583db59f4515703ef",
-        "revCount": 1,
+        "rev": "2cb93d3f98cde51a3c23d1f93415a3112d798d8d",
+        "revCount": 2,
         "type": "git",
         "url": "file:///home/mtroque/baton"
       },
