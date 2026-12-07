@@ -8,15 +8,27 @@
 
 let
   androidComposition = pkgs.androidenv.composeAndroidPackages {
-    # bunny-budget-lite (Capacitor + AGP 8.13) targets compileSdk/targetSdk 36.
-    # The Nix SDK directory is read-only, so Gradle cannot auto-download missing
-    # components at build time; include both 35.0.0 and 36.0.0 build-tools to
-    # cover AGP's default and compileSdk 36.
+    # bunny-budget-lite (Capacitor + AGP 8.13) and ferry's android/ both target
+    # compileSdk/targetSdk 36. The Nix SDK directory is read-only, so Gradle
+    # cannot auto-download missing components at build time; include both
+    # 35.0.0 and 36.0.0 build-tools to cover AGP's default and compileSdk 36.
     platformVersions = [ "36" ];
     buildToolsVersions = [
       "35.0.0"
       "36.0.0"
     ];
+
+    # `gomobile bind` for ferry's tsnet-android needs an NDK *inside* the SDK
+    # directory. Composing it in is the only way to get one: `sdkmanager
+    # --install ndk;...` cannot write into a /nix/store SDK, which is what
+    # drove the ~/.cache/ferry-android-sdk symlink farm this replaces.
+    # 29.0.14206865 is the sole NDK in nixpkgs 26.05 and the version
+    # tsnet-android/Makefile's `doctor` target expects. ndkVersions alone is
+    # inert -- compose-android-packages.nix only links the NDK when
+    # includeNDK is set, so dropping it silently gives back an SDK with no
+    # ndk/ directory at all.
+    includeNDK = true;
+    ndkVersions = [ "29.0.14206865" ];
   };
   androidSdkRoot = "${androidComposition.androidsdk}/libexec/android-sdk";
 in
@@ -57,10 +69,27 @@ in
     python312
     uv
 
-    # Android APK builds (bunny-budget-lite `make apk` + Capacitor/Gradle).
+    # Android APK builds (bunny-budget-lite `make apk` + Capacitor/Gradle,
+    # ferry's android/ via its Gradle wrapper).
     jdk21
     androidComposition.androidsdk
     gnumake
+
+    # ferry: bun runs the server and agent, ffmpeg/ffprobe drive the inventory
+    # and artwork frames, imagemagick (below) composes the artwork. gradle
+    # matches android/gradle/wrapper's 8.14.4 so the wrapper has nothing to
+    # fetch; go + gomobile build tsnet-android's .aar.
+    bun
+    ffmpeg
+    go
+    gradle
+    unzip
+
+    # gomobile's wrapper only --set-default ANDROID_HOME, so the value above
+    # wins at runtime; overriding androidPkgs makes its *fallback* the same
+    # SDK and keeps its default composition (platform 37 + build-tools 37,
+    # neither of which anything here uses) out of the closure.
+    (gomobile.override { androidPkgs = androidComposition; })
 
     # CLI search, archive, and media inspection helpers.
     fd
