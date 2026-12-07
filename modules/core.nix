@@ -28,6 +28,9 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  # Required by androidenv.composeAndroidPackages in home/packages.nix.
+  nixpkgs.config.android_sdk.accept_license = true;
+
   networking.networkmanager.enable = true;
 
   time.timeZone = "Asia/Manila";

@@ -6,6 +6,21 @@
   ...
 }:
 
+let
+  androidComposition = pkgs.androidenv.composeAndroidPackages {
+    # bunny-budget-lite (Capacitor + AGP 8.13) targets compileSdk/targetSdk 36.
+    # The Nix SDK directory is read-only, so Gradle cannot auto-download missing
+    # components at build time; include both 35.0.0 and 36.0.0 build-tools to
+    # cover AGP's default and compileSdk 36.
+    platformVersions = [ "36" ];
+    buildToolsVersions = [
+      "35.0.0"
+      "36.0.0"
+    ];
+  };
+  androidSdkRoot = "${androidComposition.androidsdk}/libexec/android-sdk";
+in
+
 {
   home.packages = with pkgs; [
     # Agents and dev tooling
@@ -42,6 +57,11 @@
     python312
     uv
 
+    # Android APK builds (bunny-budget-lite `make apk` + Capacitor/Gradle).
+    jdk21
+    androidComposition.androidsdk
+    gnumake
+
     # CLI search, archive, and media inspection helpers.
     fd
     ripgrep
@@ -52,4 +72,16 @@
     p7zip
     imagemagick
   ];
+
+  # Point Gradle and Android tooling at the Nix-managed JDK and SDK.
+  home.sessionVariables = {
+    JAVA_HOME = "${pkgs.jdk21.home}";
+    ANDROID_HOME = androidSdkRoot;
+    ANDROID_SDK_ROOT = androidSdkRoot;
+  };
+
+  # Also expose the SDK at the default Linux path so tools and Makefiles that
+  # fall back to ~/Android/Sdk work even before a fresh login picks up
+  # home.sessionVariables.
+  home.file."Android/Sdk".source = androidSdkRoot;
 }
