@@ -1,6 +1,7 @@
 # User-facing programs. Things needed in a root or rescue shell belong in
 # modules/core.nix instead.
 {
+  config,
   pkgs,
   inputs,
   ...
@@ -89,7 +90,16 @@ in
     # wins at runtime; overriding androidPkgs makes its *fallback* the same
     # SDK and keeps its default composition (platform 37 + build-tools 37,
     # neither of which anything here uses) out of the closure.
-    (gomobile.override { androidPkgs = androidComposition; })
+    #
+    # postPatch has to go. nixpkgs rewrites gomobile's work directory to
+    # "$NIX_BUILD_TOP/gomobile-work" so that using gomobile *inside* a Nix
+    # build does not embed a random temp path in the object files. Run from a
+    # shell there is no NIX_BUILD_TOP, the path collapses to the relative
+    # "gomobile-work", and gomobile puts it in GOPATH -- where Go refuses it:
+    # "GOPATH entry is relative; must be absolute path". Clearing postPatch
+    # restores upstream's mkdtemp. Nothing here builds with gomobile under
+    # Nix, so the reproducibility that patch buys is not ours to lose.
+    ((gomobile.override { androidPkgs = androidComposition; }).overrideAttrs { postPatch = ""; })
 
     # CLI search, archive, and media inspection helpers.
     fd
@@ -105,6 +115,13 @@ in
   # Point Gradle and Android tooling at the Nix-managed JDK and SDK.
   home.sessionVariables = {
     JAVA_HOME = "${pkgs.jdk21.home}";
+
+    # Go's own default, but it has to be said out loud: gomobile's wrapper
+    # appends its own store path with `--suffix GOPATH`, and against an unset
+    # GOPATH that *becomes* the only entry. Go then puts the module cache in
+    # /nix/store and `gomobile bind` dies with "could not create module cache:
+    # read-only file system". Naming it here keeps the writable path first.
+    GOPATH = "${config.home.homeDirectory}/go";
     ANDROID_HOME = androidSdkRoot;
     ANDROID_SDK_ROOT = androidSdkRoot;
   };
