@@ -6,6 +6,10 @@
 { config, ... }:
 
 {
+  # Allow direct LAN access (e.g. phone on the same Wi-Fi) to the ferry media
+  # agent without routing traffic through the tailnet.
+  networking.firewall.allowedTCPPorts = [ 8788 ];
+
   # `tailscale serve` config persists in tailscaled's state, so this command is
   # idempotent and in principle a one-time manual step. It is a unit anyway so
   # that the mapping survives a tailscaled state reset (a logout, a wiped
