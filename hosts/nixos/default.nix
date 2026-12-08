@@ -9,12 +9,14 @@
     ../../modules/desktop.nix
     ../../modules/apps.nix
     ../../modules/dev.nix
+    ../../modules/ferry.nix
     ../../modules/gaming.nix
     ../../modules/jellyfin.nix
     ../../modules/login.nix
     ../../modules/no-sleep.nix
     ../../modules/nvidia.nix
     ../../modules/overlays.nix
+    ../../modules/tailscale.nix
   ];
 
   networking.hostName = "nixos";

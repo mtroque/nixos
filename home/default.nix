@@ -11,6 +11,7 @@
     ./shell.nix
     ./terminal.nix
     ./desktop.nix
+    ./ferry.nix
     ./git.nix
   ];
 
