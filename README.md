@@ -105,10 +105,11 @@ niri validate -c ~/nixos/home/niri/config.kdl
 
 ## Services on this machine
 
-Jellyfin runs as a system service (`modules/jellyfin.nix`), reachable at
-<http://localhost:8096> and on the LAN via `openFirewall = true`. Its libraries
-and admin account are configured through the web UI and stored in
-`/var/lib/jellyfin`, so that state is not in this repo.
+The ferry media agent runs as a user service (`home/ferry.nix`), and
+`modules/ferry.nix` publishes its loopback port over Tailscale (`tailscale
+serve --https 8443`). Its agent config (`~/.config/ferry/agent.json`) holds a
+live server credential, so it is hand-managed at `chmod 600` rather than stored
+in this repo.
 
 ## Out-of-tree packages
 
@@ -183,5 +184,5 @@ These are secrets or machine state and should not be in a git repo:
 
 - **User password** — set with `passwd`.
 - **GitHub token** — `gh auth login`; the credential helper itself *is* declarative.
-- **Jellyfin libraries and admin account** — live in `/var/lib/jellyfin`.
+- **Ferry agent config** — `~/.config/ferry/agent.json` holds a live token and is hand-managed at `chmod 600`.
 - **Disk UUIDs** — in `hosts/nixos/hardware-configuration.nix`, regenerate per machine.

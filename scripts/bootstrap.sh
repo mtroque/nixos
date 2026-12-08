@@ -24,11 +24,7 @@ These need a human, and are deliberately not automated:
                           Stores a token under ~/.config/gh. The credential
                           helper is already configured declaratively.
 
-  3. Jellyfin setup       http://localhost:8096
-                          Admin account and libraries live in
-                          /var/lib/jellyfin, not here.
-
-  4. Orca appearance      ./scripts/export-orca-theme.sh
+  3. Orca appearance      ./scripts/export-orca-theme.sh
                           Prints the palette to paste into Orca's settings.
                           Its config is a SQLite DB owned by a running
                           daemon, so it cannot be written from outside.

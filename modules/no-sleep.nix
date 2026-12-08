@@ -1,4 +1,4 @@
-# Never sleep on idle. This desktop also serves Jellyfin, so it has to stay
+# Never sleep on idle. This desktop also serves ferry, so it has to stay
 # reachable however long nobody touches the keyboard.
 #
 # Deliberately *not* here: masking sleep.target and friends. That would be the
