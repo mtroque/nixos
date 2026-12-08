@@ -30,6 +30,15 @@ let
     # ndk/ directory at all.
     includeNDK = true;
     ndkVersions = [ "29.0.14206865" ];
+
+    # Local APK testing via AVDs: the /nix/store SDK is read-only so
+    # `sdkmanager` cannot fetch the emulator or system images on demand.
+    # `includeEmulator` also exposes `emulator` in androidsdk's bin/;
+    # `x86_64` matches KVM on this host and `google_apis` covers API 36.
+    includeEmulator = true;
+    includeSystemImages = true;
+    systemImageTypes = [ "google_apis" ];
+    abiVersions = [ "x86_64" ];
   };
   androidSdkRoot = "${androidComposition.androidsdk}/libexec/android-sdk";
 in
