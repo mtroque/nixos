@@ -24,6 +24,17 @@
       # current, but needs network on first use each time the npx cache is
       # garbage-collected.
       vercel = "npx --yes vercel@latest";
+
+      # ferry's agent/package.json declares a `ferry-agent` bin, but nothing
+      # installs it -- the name exists only in the CLI's own usage text, so
+      # every manual command (enroll, maintain, cleanup, devices, runs) would
+      # otherwise be typed as a full path to cli.ts.
+      #
+      # Plain `bun`, not a /nix/store path: unlike the daemon unit in
+      # home/ferry.nix, an alias is only ever expanded in an interactive shell
+      # that already has the profile's PATH, and a store path here would pin
+      # the shell to a bun that rebuilds leave behind.
+      ferry-agent = "bun run ~/ferry/agent/src/cli.ts";
     };
   };
 
