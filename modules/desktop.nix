@@ -45,6 +45,14 @@ in
     # GTK defaults to Cantarell; absent it, fontconfig substitutes the much
     # wider DejaVu Sans and chrome looks stretched.
     adwaita-fonts
+
+    # ImageMagick has no usable default font on NixOS and dies with "unable to
+    # read font '(null)'", so ferry resolves one through `fc-match sans:bold`
+    # at artwork-render time. That currently lands on a DejaVu TTF only because
+    # dejavu-fonts arrives as a transitive dependency of something else -- name
+    # it here so artwork rendering cannot silently degrade to a logged warning
+    # if that dependency ever goes away.
+    dejavu_fonts
   ];
 
   # `hicolor` alone is just the bare fallback directory, leaving GTK unable to
