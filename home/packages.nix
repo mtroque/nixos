@@ -74,9 +74,18 @@ in
     pnpm
     docker-compose
 
-    # FastAPI backend (requires-python >=3.12). uv manages the
-    # per-project virtualenv; the interpreter itself comes from here.
-    python312
+    # FastAPI backend (requires-python >=3.12; pkgs.python3 is 3.13) plus
+    # common libraries for quick scripts and image inspection/generation
+    # without spinning up a venv. Replaces bare python312 so `python3` does
+    # not collide in the user profile; uv still manages per-project venvs.
+    (python3.withPackages (
+      ps: with ps; [
+        pillow
+        numpy
+        requests
+        pyyaml
+      ]
+    ))
     uv
 
     # Android APK builds (bunny-budget-lite `make apk` + Capacitor/Gradle,
@@ -110,15 +119,22 @@ in
     # Nix, so the reproducibility that patch buys is not ours to lose.
     ((gomobile.override { androidPkgs = androidComposition; }).overrideAttrs { postPatch = ""; })
 
-    # CLI search, archive, and media inspection helpers.
+    # CLI search, archive, crypto, DB, and media inspection helpers.
+    # librsvg puts `rsvg-convert` directly on PATH alongside imagemagick's
+    # built-in RSVG delegate.
     fd
     ripgrep
     fzf
     zoxide
     file
+    tree
+    zip
+    openssl
+    sqlite
     poppler-utils
     p7zip
     imagemagick
+    librsvg
   ];
 
   # Point Gradle and Android tooling at the Nix-managed JDK and SDK.
