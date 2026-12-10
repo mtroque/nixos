@@ -6,9 +6,23 @@
 # port on the tailnet -- is in modules/ferry.nix.
 #
 # ferry's source stays out of this repo; only its CLI is referenced.
-{ pkgs, ... }:
+{ config, pkgs, ... }:
+
+let
+  # ferry's agent/package.json declares a `ferry-agent` bin, but nothing
+  # installs it -- the name exists only in the CLI's own usage text. A wrapper
+  # binary on PATH rather than a shell alias so it works everywhere: interactive
+  # shells, scripts, subshells, and coding agents. Runs the checkout in ~/ferry
+  # live so source edits take effect without a rebuild, while pinning bun to
+  # this generation's immutable store path.
+  ferryAgent = pkgs.writeShellScriptBin "ferry-agent" ''
+    exec ${pkgs.bun}/bin/bun run "${config.home.homeDirectory}/ferry/agent/src/cli.ts" "$@"
+  '';
+in
 
 {
+  home.packages = [ ferryAgent ];
+
   systemd.user.services.ferry-agent-daemon = {
     Unit = {
       Description = "ferry media agent (file server + periodic library re-scan)";
@@ -28,11 +42,11 @@
     };
 
     Service = {
-      # ${pkgs.bun}, not ~/.nix-profile/bin/bun: a profile path is a symlink
-      # that home-manager regenerates on every switch, so a unit pinned to it
-      # breaks the moment the profile is rebuilt out from under the running
-      # service. A store path is immutable.
-      ExecStart = "${pkgs.bun}/bin/bun run /home/mtroque/ferry/agent/src/cli.ts daemon";
+      # Uses the store-pinned wrapper above, not ~/.nix-profile/bin: a profile
+      # path is a symlink home-manager regenerates on every switch, so a unit
+      # pinned to it breaks when the profile is rebuilt out from under the
+      # running service. A store path is immutable.
+      ExecStart = "${ferryAgent}/bin/ferry-agent daemon";
 
       # The config holds a live server credential and is hand-managed at
       # chmod 600 -- see the note at the bottom of this file. %h so the unit
