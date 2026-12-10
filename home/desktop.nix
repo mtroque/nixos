@@ -1,6 +1,12 @@
 # Desktop-level user config: default applications, GTK appearance, and the
 # niri config files.
-{ pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -151,5 +157,61 @@
     .preview-source-lines {
       font-family: "JetBrainsMono Nerd Font", monospace;
     }
+  '';
+
+  # qBittorrent rewrites qBittorrent.conf on exit with window geometry, column
+  # widths, and history, so it cannot be a read-only /nix/store symlink. Patch
+  # only Session\DefaultSavePath in place on activation so the rest of the Qt
+  # INI (including @ByteArray values) stays intact.
+  home.activation.qbittorrentDefaultSavePath = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    conf_dir="${config.xdg.configHome}/qBittorrent"
+    conf="$conf_dir/qBittorrent.conf"
+    save_path="${config.home.homeDirectory}/Downloads"
+
+    if [ -f "$conf" ]; then
+      tmp="$(mktemp)"
+      ${pkgs.gawk}/bin/awk -v save_path="$save_path" '
+        /^\[/ {
+          if (in_bt && !found) {
+            print "Session\\DefaultSavePath=" save_path
+            found = 1
+          }
+          in_bt = ($0 == "[BitTorrent]")
+          if (in_bt) saw_bt = 1
+          print
+          next
+        }
+        in_bt && /^Session\\DefaultSavePath=/ {
+          print "Session\\DefaultSavePath=" save_path
+          found = 1
+          next
+        }
+        { print }
+        END {
+          if (!saw_bt) {
+            print ""
+            print "[BitTorrent]"
+            print "Session\\DefaultSavePath=" save_path
+          } else if (in_bt && !found) {
+            print "Session\\DefaultSavePath=" save_path
+          }
+        }
+      ' "$conf" > "$tmp"
+
+      if ! cmp -s "$conf" "$tmp"; then
+        run mv "$tmp" "$conf"
+        rm -f "$tmp"
+        if ${pkgs.procps}/bin/pgrep -x qbittorrent >/dev/null 2>&1; then
+          echo "warning: qbittorrent is running and will overwrite $conf on exit" >&2
+        fi
+      else
+        rm -f "$tmp"
+      fi
+    else
+      run mkdir -p "$conf_dir"
+      if [ -z "''${DRY_RUN:-}" ]; then
+        printf '[BitTorrent]\nSession\\DefaultSavePath=%s\n' "$save_path" > "$conf"
+      fi
+    fi
   '';
 }
