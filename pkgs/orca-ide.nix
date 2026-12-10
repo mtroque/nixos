@@ -155,12 +155,18 @@ stdenv.mkDerivation (finalAttrs: {
     # Electron 45's Wayland backend silently drops clipboard.writeText() calls
     # from async OSC 52 / terminal writes on niri; xwayland-satellite bridges
     # X11 clipboard writes to Wayland when Orca is focused.
+    #
+    # Name gnome-libsecret explicitly: Chromium's os_crypt backend detector does
+    # not recognize XDG_CURRENT_DESKTOP=niri and falls back to basic_text even
+    # when gnome-keyring-daemon is running, which makes Orca keep its cloud
+    # login in memory only and drop it on every restart.
     makeWrapper $out/libexec/orca/orca-ide $out/bin/orca-ide \
       "''${gappsWrapperArgs[@]}" \
       --prefix PATH : ${lib.makeBinPath [
         wl-clipboard
       ]} \
-      --add-flags "--ozone-platform=x11"
+      --add-flags "--ozone-platform=x11" \
+      --add-flags "--password-store=gnome-libsecret"
 
     runHook postInstall
   '';
