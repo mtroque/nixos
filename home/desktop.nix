@@ -161,9 +161,14 @@
 
   # qBittorrent rewrites qBittorrent.conf on exit with window geometry, column
   # widths, and history, so it cannot be a read-only /nix/store symlink. Patch
-  # only Session\DefaultSavePath in place on activation so the rest of the Qt
-  # INI (including @ByteArray values) stays intact.
-  home.activation.qbittorrentDefaultSavePath = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  # only our managed keys in place on activation so the rest of the Qt INI
+  # (including @ByteArray values) stays intact.
+  #
+  # Web UI is bound to loopback only (127.0.0.1:8080) with LocalHostAuth=false
+  # (qBittorrent's key for "Bypass authentication for clients on localhost") so
+  # local tools and scripts can talk to the API without credentials while
+  # keeping it unreachable from the network.
+  home.activation.qbittorrentConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     conf_dir="${config.xdg.configHome}/qBittorrent"
     conf="$conf_dir/qBittorrent.conf"
     save_path="${config.home.homeDirectory}/Downloads"
@@ -171,29 +176,64 @@
     if [ -f "$conf" ]; then
       tmp="$(mktemp)"
       ${pkgs.gawk}/bin/awk -v save_path="$save_path" '
-        /^\[/ {
-          if (in_bt && !found) {
-            print "Session\\DefaultSavePath=" save_path
-            found = 1
+        BEGIN {
+          n_sec = 2
+          sec[1] = "BitTorrent"
+          sec[2] = "Preferences"
+
+          n_keys["BitTorrent"] = 1
+          keys["BitTorrent", 1] = "Session\\DefaultSavePath"
+          vals["BitTorrent", "Session\\DefaultSavePath"] = save_path
+
+          n_keys["Preferences"] = 4
+          keys["Preferences", 1] = "WebUI\\Enabled"
+          vals["Preferences", "WebUI\\Enabled"] = "true"
+          keys["Preferences", 2] = "WebUI\\Address"
+          vals["Preferences", "WebUI\\Address"] = "127.0.0.1"
+          keys["Preferences", 3] = "WebUI\\Port"
+          vals["Preferences", "WebUI\\Port"] = "8080"
+          keys["Preferences", 4] = "WebUI\\LocalHostAuth"
+          vals["Preferences", "WebUI\\LocalHostAuth"] = "false"
+        }
+        function flush_section(s,    i, k) {
+          if (!(s in n_keys)) return
+          for (i = 1; i <= n_keys[s]; i++) {
+            k = keys[s, i]
+            if (!seen[s, k]) {
+              print k "=" vals[s, k]
+              seen[s, k] = 1
+            }
           }
-          in_bt = ($0 == "[BitTorrent]")
-          if (in_bt) saw_bt = 1
+        }
+        /^\[.*\]$/ {
+          if (cur != "") flush_section(cur)
+          cur = substr($0, 2, length($0) - 2)
+          saw[cur] = 1
           print
           next
         }
-        in_bt && /^Session\\DefaultSavePath=/ {
-          print "Session\\DefaultSavePath=" save_path
-          found = 1
-          next
+        {
+          if (cur in n_keys) {
+            for (i = 1; i <= n_keys[cur]; i++) {
+              k = keys[cur, i]
+              if (index($0, k "=") == 1) {
+                print k "=" vals[cur, k]
+                seen[cur, k] = 1
+                next
+              }
+            }
+          }
+          print
         }
-        { print }
         END {
-          if (!saw_bt) {
-            print ""
-            print "[BitTorrent]"
-            print "Session\\DefaultSavePath=" save_path
-          } else if (in_bt && !found) {
-            print "Session\\DefaultSavePath=" save_path
+          if (cur != "") flush_section(cur)
+          for (s_i = 1; s_i <= n_sec; s_i++) {
+            s = sec[s_i]
+            if (!saw[s]) {
+              print ""
+              print "[" s "]"
+              flush_section(s)
+            }
           }
         }
       ' "$conf" > "$tmp"
@@ -210,7 +250,7 @@
     else
       run mkdir -p "$conf_dir"
       if [ -z "''${DRY_RUN:-}" ]; then
-        printf '[BitTorrent]\nSession\\DefaultSavePath=%s\n' "$save_path" > "$conf"
+        printf '[BitTorrent]\nSession\\DefaultSavePath=%s\n\n[Preferences]\nWebUI\\Enabled=true\nWebUI\\Address=127.0.0.1\nWebUI\\Port=8080\nWebUI\\LocalHostAuth=false\n' "$save_path" > "$conf"
       fi
     fi
   '';
