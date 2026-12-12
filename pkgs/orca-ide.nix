@@ -28,6 +28,7 @@
   libgbm,
   libglvnd,
   libpulseaudio,
+  libsecret,
   libxkbcommon,
   nspr,
   nss,
@@ -104,11 +105,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # dlopen()ed rather than linked, so autoPatchelf cannot find them in the ELF
-  # headers.
+  # headers. Chromium dlopen()s libsecret-1.so.0 for --password-store=gnome-libsecret;
+  # without it in RUNPATH, os_crypt silently falls back to basic_text and Orca
+  # refuses to persist its cloud login.
   runtimeDependencies = [
     libgbm
     libglvnd
     libpulseaudio
+    libsecret
     vulkan-loader
   ];
 
