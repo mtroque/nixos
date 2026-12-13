@@ -42,6 +42,24 @@
 
       "inode/directory" = "io.github.lgse.Strata.desktop";
 
+      # Local video and audio files open in mpv (configured in home/media.nix).
+      "video/mp4" = "mpv.desktop";
+      "video/x-matroska" = "mpv.desktop";
+      "video/webm" = "mpv.desktop";
+      "video/quicktime" = "mpv.desktop";
+      "video/x-msvideo" = "mpv.desktop";
+      "video/mpeg" = "mpv.desktop";
+      "video/ogg" = "mpv.desktop";
+      "video/mp2t" = "mpv.desktop";
+      "audio/mpeg" = "mpv.desktop";
+      "audio/flac" = "mpv.desktop";
+      "audio/ogg" = "mpv.desktop";
+      "audio/mp4" = "mpv.desktop";
+      "audio/opus" = "mpv.desktop";
+      "audio/x-wav" = "mpv.desktop";
+      "audio/wav" = "mpv.desktop";
+      "audio/aac" = "mpv.desktop";
+
       # Claude Code registers this itself; repeated here because the file is
       # rewritten wholesale.
       "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
