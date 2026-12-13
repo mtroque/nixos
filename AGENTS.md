@@ -23,8 +23,10 @@ symlink -- see the README section on why.
 ## Rules
 
 - **Never rebuild without being asked.** `nixos-rebuild switch` changes the
-  running system; it is the user's call. Edit, verify, and say what command to
-  run. (`git commit` and `git push`, by contrast, are expected -- see below.)
+  running system; it is the user's call. Edit, verify, and tell the user to run
+  `rebuild` (their shell alias in `home/shell.nix` for
+  `sudo nixos-rebuild switch --flake ~/nixos#nixos`) unless extra steps are
+  needed. (`git commit` and `git push`, by contrast, are expected -- see below.)
 - **`git add` every new file.** A flake reads the repo through git, so an
   untracked `.nix` file is invisible to the build and produces a misleading
   "file not found" or missing-attribute error.
