@@ -189,7 +189,10 @@
   home.activation.qbittorrentConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     conf_dir="${config.xdg.configHome}/qBittorrent"
     conf="$conf_dir/qBittorrent.conf"
-    save_path="${config.home.homeDirectory}/Downloads"
+    # Keep torrent payloads separate from browser downloads; pre-create the
+    # directory so qBittorrent doesn't see a missing default save path on start.
+    save_path="${config.home.homeDirectory}/Downloads/Torrents"
+    run mkdir -p "$save_path"
 
     if [ -f "$conf" ]; then
       tmp="$(mktemp)"
