@@ -79,7 +79,6 @@ Work on `main` and commit directly; that is the whole history of this repo.
 - Subject in the imperative, describing the effect ("Never sleep or blank on
   idle", not "edit no-sleep.nix"). Body explains the problem, when there is one
   worth explaining.
-- Commit every change without being asked. Push on the user's next request;
-  they treat a follow-up request as the signal that the previous change was
-  fine in practice. This is a push policy, not evidence -- still verify by
-  eval/build, and still report what was actually checked.
+- Commit and push every change to `origin/main` without being asked so the
+  remote stays in sync with the machine. Still verify by eval/build before
+  committing, and still report what was actually checked.
