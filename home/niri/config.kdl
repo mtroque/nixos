@@ -361,6 +361,7 @@ binds {
     Mod+E hotkey-overlay-title="Open File Manager: Strata" { spawn "strata"; }
     Mod+B hotkey-overlay-title="Open Browser: Firefox" { spawn "firefox"; }
     Mod+I hotkey-overlay-title="Open IDE: orca" { spawn "orca-ide"; }
+    Mod+S hotkey-overlay-title="Open Steam" { spawn "steam"; }
 
     Mod+K hotkey-overlay-title="Show Keybinds" { spawn "dms" "ipc" "keybinds" "toggle" "niri"; }
 
