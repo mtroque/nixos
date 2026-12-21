@@ -65,7 +65,6 @@ in
     wl-clipboard
 
     discord
-    qbittorrent
     onlyoffice-desktopeditors
 
     # Toolchains for the projects in ~. Node 24 because one package.json
@@ -95,13 +94,15 @@ in
     gnumake
 
     # ferry: bun runs the server and agent, ffmpeg/ffprobe drive the inventory
-    # and artwork frames, imagemagick (below) composes the artwork. gradle
-    # matches android/gradle/wrapper's 8.14.4 so the wrapper has nothing to
-    # fetch; go + gomobile build tsnet-android's .aar.
+    # and artwork frames, imagemagick (below) composes the artwork, and rqbit
+    # is auto-started on demand by ferry-agent on 127.0.0.1:3030 for torrent
+    # downloads. gradle matches android/gradle/wrapper's 8.14.4 so the wrapper
+    # has nothing to fetch; go + gomobile build tsnet-android's .aar.
     bun
     ffmpeg
     go
     gradle
+    rqbit
     unzip
 
     # gomobile's wrapper only --set-default ANDROID_HOME, so the value above
