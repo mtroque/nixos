@@ -15,6 +15,7 @@
     ../../modules/no-sleep.nix
     ../../modules/nvidia.nix
     ../../modules/overlays.nix
+    ../../modules/prowlarr.nix
     ../../modules/tailscale.nix
   ];
 
