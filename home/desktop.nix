@@ -184,19 +184,28 @@
   #
   # Web UI is bound to loopback only (127.0.0.1:8080) with LocalHostAuth=false
   # (qBittorrent's key for "Bypass authentication for clients on localhost") so
-  # local tools and scripts can talk to the API without credentials while
+  # local tools like ferry-agent can talk to the API without credentials while
   # keeping it unreachable from the network.
+  #
+  # qBittorrent v5.x refuses to start the Web UI listener at all when no
+  # credentials are configured ("WebUI: Credentials are not set"), even with
+  # LocalHostAuth=false. The PBKDF2-HMAC-SHA512 (100,000 iterations) entry
+  # below is hashed from a discarded random 256-bit password -- never used for
+  # login since auth is bypassed on loopback and the listener is loopback-only,
+  # so keeping it in git exposes no secret while satisfying v5.x's startup
+  # check.
   home.activation.qbittorrentConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     conf_dir="${config.xdg.configHome}/qBittorrent"
     conf="$conf_dir/qBittorrent.conf"
     # Keep torrent payloads separate from browser downloads; pre-create the
     # directory so qBittorrent doesn't see a missing default save path on start.
     save_path="${config.home.homeDirectory}/Downloads/Torrents"
+    webui_password_pbkdf2='"@ByteArray(z4HCQ/rGsgYXF+Xp6Qot2g==:fkTJhnEz0yNsj1MaGfuMZwD2Z/WznUqb8MDnG3d5+LO464fcyl+ki77gVCnnpK/XN+I/eifeOIW4RekfjCokHg==)"'
     run mkdir -p "$save_path"
 
     if [ -f "$conf" ]; then
       tmp="$(mktemp)"
-      ${pkgs.gawk}/bin/awk -v save_path="$save_path" '
+      ${pkgs.gawk}/bin/awk -v save_path="$save_path" -v webui_password_pbkdf2="$webui_password_pbkdf2" '
         BEGIN {
           n_sec = 2
           sec[1] = "BitTorrent"
@@ -206,7 +215,7 @@
           keys["BitTorrent", 1] = "Session\\DefaultSavePath"
           vals["BitTorrent", "Session\\DefaultSavePath"] = save_path
 
-          n_keys["Preferences"] = 4
+          n_keys["Preferences"] = 6
           keys["Preferences", 1] = "WebUI\\Enabled"
           vals["Preferences", "WebUI\\Enabled"] = "true"
           keys["Preferences", 2] = "WebUI\\Address"
@@ -215,6 +224,10 @@
           vals["Preferences", "WebUI\\Port"] = "8080"
           keys["Preferences", 4] = "WebUI\\LocalHostAuth"
           vals["Preferences", "WebUI\\LocalHostAuth"] = "false"
+          keys["Preferences", 5] = "WebUI\\Username"
+          vals["Preferences", "WebUI\\Username"] = "admin"
+          keys["Preferences", 6] = "WebUI\\Password_PBKDF2"
+          vals["Preferences", "WebUI\\Password_PBKDF2"] = webui_password_pbkdf2
         }
         function flush_section(s,    i, k) {
           if (!(s in n_keys)) return
@@ -262,7 +275,9 @@
       if ! cmp -s "$conf" "$tmp"; then
         run mv "$tmp" "$conf"
         rm -f "$tmp"
-        if ${pkgs.procps}/bin/pgrep -x qbittorrent >/dev/null 2>&1; then
+        # nixpkgs's Qt wrapper renames the binary to .qbittorrent-wrapped,
+        # which Linux truncates to 15 chars (.qbittorrent-wr) in /proc/*/comm.
+        if ${pkgs.procps}/bin/pgrep -x 'qbittorrent|\.qbittorrent-wr' >/dev/null 2>&1; then
           echo "warning: qbittorrent is running and will overwrite $conf on exit" >&2
         fi
       else
@@ -271,7 +286,7 @@
     else
       run mkdir -p "$conf_dir"
       if [ -z "''${DRY_RUN:-}" ]; then
-        printf '[BitTorrent]\nSession\\DefaultSavePath=%s\n\n[Preferences]\nWebUI\\Enabled=true\nWebUI\\Address=127.0.0.1\nWebUI\\Port=8080\nWebUI\\LocalHostAuth=false\n' "$save_path" > "$conf"
+        printf '[BitTorrent]\nSession\\DefaultSavePath=%s\n\n[Preferences]\nWebUI\\Enabled=true\nWebUI\\Address=127.0.0.1\nWebUI\\Port=8080\nWebUI\\LocalHostAuth=false\nWebUI\\Username=admin\nWebUI\\Password_PBKDF2=%s\n' "$save_path" "$webui_password_pbkdf2" > "$conf"
       fi
     fi
   '';
